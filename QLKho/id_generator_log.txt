@@ -1,0 +1,5 @@
+[2025-11-22 19:38:45] Generated ID: P011 for collection products, maxNum: 10, rows: 10
+[2025-11-22 19:39:09] Generated ID: C07 for collection categories, maxNum: 6, rows: 6
+[2025-11-22 19:39:47] Generated ID: IMP004 for collection imports, maxNum: 3, rows: 3
+[2025-11-22 19:58:05] Generated ID: IMP005 for collection imports, maxNum: 4, rows: 4
+[2025-11-22 19:58:06] Generated ID: ST011 for collection stock, maxNum: 10, rows: 10

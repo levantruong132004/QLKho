@@ -35,6 +35,10 @@ namespace QLKho.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Category model)
         {
+            // Bỏ validate cho id và categoryId vì sẽ được sinh trong service
+            ModelState.Remove("id");
+            ModelState.Remove("categoryId");
+
             if (string.IsNullOrWhiteSpace(model.name))
             {
                 ModelState.AddModelError("name", "Tên danh mục không được để trống");
@@ -42,6 +46,7 @@ namespace QLKho.Controllers
 
             if (!ModelState.IsValid)
             {
+                TempData["ErrorMessage"] = "Không thể lưu danh mục. Vui lòng kiểm tra lại thông tin.";
                 return View(model);
             }
 
@@ -53,7 +58,8 @@ namespace QLKho.Controllers
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Lỗi: {ex.Message}");
+                TempData["ErrorMessage"] = "Lỗi hệ thống khi lưu danh mục: " + ex.Message;
+                ModelState.AddModelError("", $"Lỗi hệ thống: {ex.Message}");
                 return View(model);
             }
         }

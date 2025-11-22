@@ -27,6 +27,10 @@ namespace QLKho.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Supplier model)
         {
+            // Bỏ validate cho id và supplierId vì sẽ được sinh trong service
+            ModelState.Remove("id");
+            ModelState.Remove("supplierId");
+
             if (string.IsNullOrWhiteSpace(model.name))
             {
                 ModelState.AddModelError("name", "Tên nhà cung cấp không được để trống");
@@ -34,6 +38,7 @@ namespace QLKho.Controllers
 
             if (!ModelState.IsValid)
             {
+                TempData["ErrorMessage"] = "Không thể lưu nhà cung cấp. Vui lòng kiểm tra lại thông tin.";
                 return View(model);
             }
 
@@ -45,6 +50,7 @@ namespace QLKho.Controllers
             }
             catch (Exception ex)
             {
+                TempData["ErrorMessage"] = "Lỗi hệ thống khi lưu nhà cung cấp: " + ex.Message;
                 ModelState.AddModelError("", $"Lỗi: {ex.Message}");
                 return View(model);
             }

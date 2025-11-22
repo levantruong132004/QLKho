@@ -47,17 +47,18 @@ namespace QLKho.Services
             return fileName;
         }
 
-        private async Task<List<object>> GetAllFromCollection(string collectionName)
+        private async Task<List<Dictionary<string, object>>> GetAllFromCollection(string collectionName)
         {
             try
             {
-                var statement = $"SELECT * FROM `shopdb`.`_default`.`{collectionName}`";
-                var result = await _cluster.QueryAsync<object>(statement);
+                // Lấy dữ liệu phẳng: mỗi phần tử là chính document trong collection
+                var statement = $"SELECT c.* FROM `shopdb`.`_default`.`{collectionName}` c";
+                var result = await _cluster.QueryAsync<Dictionary<string, object>>(statement);
                 return await result.Rows.ToListAsync();
             }
             catch
             {
-                return new List<object>();
+                return new List<Dictionary<string, object>>();
             }
         }
 
@@ -112,16 +113,43 @@ namespace QLKho.Services
                 var bucket = await _cluster.BucketAsync("shopdb");
                 var collection = bucket.Scope("_default").Collection(collectionName);
 
-                var items = JsonSerializer.Deserialize<List<Dictionary<string, object>>>(data.GetRawText());
+                // Đọc danh sách document dạng JsonElement để giữ JSON phẳng
+                var items = JsonSerializer.Deserialize<List<JsonElement>>(data.GetRawText());
                 if (items != null)
                 {
-                    foreach (var item in items)
+                    foreach (var element in items)
                     {
-                        if (item.ContainsKey("id"))
+                        // Tìm khóa document
+                        string? id = null;
+
+                        if (element.TryGetProperty("id", out var idProp))
                         {
-                            var id = item["id"].ToString();
-                            await collection.UpsertAsync(id, item);
+                            id = idProp.GetString();
                         }
+                        else if (element.TryGetProperty("productId", out var pid))
+                        {
+                            id = pid.GetString();
+                        }
+                        else if (element.TryGetProperty("importId", out var impId))
+                        {
+                            id = impId.GetString();
+                        }
+                        else if (element.TryGetProperty("orderId", out var orderId))
+                        {
+                            id = orderId.GetString();
+                        }
+                        else if (element.TryGetProperty("accountId", out var accountId))
+                        {
+                            id = accountId.GetString();
+                        }
+
+                        if (string.IsNullOrWhiteSpace(id))
+                        {
+                            continue;
+                        }
+
+                        // Upsert trực tiếp JsonElement để lưu đúng cấu trúc gốc
+                        await collection.UpsertAsync(id, element);
                     }
                 }
             }

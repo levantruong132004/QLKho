@@ -35,6 +35,8 @@ namespace QLKho.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(string supplierId, DateTime importDate, string status, string note, string importItemsJson)
         {
+            // Import có id/importId sinh trong service nên không cần validate từ model binding
+
             try
             {
                 // Parse import items from JSON
@@ -42,7 +44,7 @@ namespace QLKho.Controllers
 
                 if (importItemsData == null || importItemsData.Count == 0)
                 {
-                    TempData["ErrorMessage"] = "Vui lòng thêm ít nhất một sản phẩm vào phiếu nhập";
+                    TempData["ErrorMessage"] = "Không thể lưu phiếu nhập. Vui lòng thêm ít nhất một sản phẩm.";
                     await LoadDropdownData();
                     return View();
                 }
@@ -57,6 +59,7 @@ namespace QLKho.Controllers
                     items = importItemsData.Select(item => new ImportItem
                     {
                         productId = item.productId,
+                        productName = item.productName,
                         quantity = item.quantity,
                         importPrice = item.importPrice
                     }).ToList()
@@ -68,7 +71,7 @@ namespace QLKho.Controllers
             }
             catch (Exception ex)
             {
-                TempData["ErrorMessage"] = $"Lỗi: {ex.Message}";
+                TempData["ErrorMessage"] = "Lỗi hệ thống khi lưu phiếu nhập: " + ex.Message;
                 await LoadDropdownData();
                 return View();
             }
@@ -96,16 +99,49 @@ namespace QLKho.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Edit(Import import)
+        public async Task<IActionResult> Edit(string id, string supplierId, DateTime importDate, string status, string note, string importItemsJson)
         {
-            if (ModelState.IsValid)
+            try
             {
-                import.updatedAt = DateTime.Now;
-                await _importService.Update(import);
+                var existing = await _importService.GetById(id);
+                if (existing == null)
+                {
+                    return NotFound();
+                }
+
+                var importItemsData = JsonSerializer.Deserialize<List<ImportItemData>>(importItemsJson);
+
+                if (importItemsData == null || importItemsData.Count == 0)
+                {
+                    TempData["ErrorMessage"] = "Không thể lưu phiếu nhập. Vui lòng thêm ít nhất một sản phẩm.";
+                    await LoadDropdownData();
+                    return View(existing);
+                }
+
+                existing.supplierId = supplierId;
+                existing.importDate = importDate;
+                existing.status = status ?? existing.status;
+                existing.note = note;
+                existing.items = importItemsData.Select(item => new ImportItem
+                {
+                    productId = item.productId,
+                    productName = item.productName,
+                    quantity = item.quantity,
+                    importPrice = item.importPrice
+                }).ToList();
+                existing.updatedAt = DateTime.Now;
+
+                await _importService.Update(existing);
+                TempData["SuccessMessage"] = $"Cập nhật phiếu nhập {existing.importId} thành công";
                 return RedirectToAction("Index");
             }
-            await LoadDropdownData();
-            return View(import);
+            catch (Exception ex)
+            {
+                TempData["ErrorMessage"] = "Lỗi hệ thống khi cập nhật phiếu nhập: " + ex.Message;
+                await LoadDropdownData();
+                var import = await _importService.GetById(id);
+                return View(import);
+            }
         }
 
         [HttpGet]

@@ -48,16 +48,36 @@ namespace QLKho.Services
                 throw new Exception("Không thể tạo ID cho danh mục");
             }
             
-            Console.WriteLine($"Creating category with ID: {c.id}");
+            // Log to file for debugging
+            try
+            {
+                File.AppendAllText("category_service_log.txt", 
+                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] Creating category with ID: {c.id}, Name: {c.name}\n");
+            }
+            catch { }
             
             try
             {
                 await _collection.InsertAsync(c.categoryId, c);
-                Console.WriteLine($"Category {c.id} created successfully");
+                
+                // Log success
+                try
+                {
+                    File.AppendAllText("category_service_log.txt", 
+                        $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] Category {c.id} created successfully\n");
+                }
+                catch { }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Error creating category: {ex.Message}");
+                // Log error
+                try
+                {
+                    File.AppendAllText("category_service_log.txt", 
+                        $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] ERROR creating category: {ex.Message}\nStack: {ex.StackTrace}\n");
+                }
+                catch { }
+                
                 throw new Exception($"Lỗi khi tạo danh mục: {ex.Message}");
             }
         }

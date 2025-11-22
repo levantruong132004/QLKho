@@ -6,6 +6,12 @@
     <div class="card">
         <div class="card-body">
             <form id="importForm" asp-action="Create" method="post">
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
                 <div class="mb-3">
                     <label asp-for="supplierId" class="form-label">Nhà cung cấp <span class="text-danger">*</span></label>
                     <select asp-for="supplierId" class="form-select" required>

@@ -1,0 +1,788 @@
+{
+  "products": [
+    {
+      "categoryId": "C02",
+      "id": "P004",
+      "name": "M\u00EC H\u1EA3o H\u1EA3o T\u00F4m Chua Cay",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P004",
+      "supplierId": "S04",
+      "unit": "g\u00F3i"
+    },
+    {
+      "categoryId": "C04",
+      "id": "P007",
+      "name": "B\u00E1nh Oreo 133g",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P007",
+      "supplierId": "S06",
+      "unit": "g\u00F3i"
+    },
+    {
+      "categoryId": "C03",
+      "id": "P006",
+      "name": "\u0110\u01B0\u1EDDng tr\u1EAFng Bi\u00EAn H\u00F2a 2kg",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P006",
+      "supplierId": "S05",
+      "unit": "g\u00F3i"
+    },
+    {
+      "categoryId": "C05",
+      "id": "P009",
+      "name": "G\u1EA1o ST25 5kg",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P009",
+      "supplierId": "S07",
+      "unit": "bao"
+    },
+    {
+      "categoryId": "C01",
+      "id": "P001",
+      "name": "S\u1EEFa t\u01B0\u01A1i Vinamilk 180ml",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P001",
+      "supplierId": "S01",
+      "unit": "h\u1ED9p"
+    },
+    {
+      "categoryId": "C01",
+      "id": "P002",
+      "name": "Coca Cola lon 330ml",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P002",
+      "supplierId": "S02",
+      "unit": "lon"
+    },
+    {
+      "categoryId": "C03",
+      "id": "P005",
+      "name": "D\u1EA7u \u0103n T\u01B0\u1EDDng An 1L",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P005",
+      "supplierId": "S05",
+      "unit": "chai"
+    },
+    {
+      "categoryId": "C01",
+      "id": "P008",
+      "name": "Tr\u00E0 xanh Kh\u00F4ng \u0110\u1ED9",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P008",
+      "supplierId": "S02",
+      "unit": "chai"
+    },
+    {
+      "categoryId": "C01",
+      "id": "P003",
+      "name": "N\u01B0\u1EDBc su\u1ED1i La Vie 500ml",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P003",
+      "supplierId": "S03",
+      "unit": "chai"
+    },
+    {
+      "categoryId": "C01",
+      "id": "P011",
+      "name": "sting",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P011",
+      "supplierId": "S02",
+      "unit": "lon"
+    },
+    {
+      "categoryId": "C06",
+      "id": "P010",
+      "name": "N\u01B0\u1EDBc r\u1EEDa ch\u00E9n Sunlight 750ml",
+      "price": {
+        "importPrice": [],
+        "sellPrice": []
+      },
+      "productId": "P010",
+      "supplierId": "S08",
+      "unit": "chai"
+    }
+  ],
+  "categories": [
+    {
+      "categoryId": "C06",
+      "description": "N\u01B0\u1EDBc r\u1EEDa ch\u00E9n, ch\u1EA5t t\u1EA9y r\u1EEDa,...",
+      "id": "C06",
+      "name": "H\u00F3a ph\u1EA9m \u0026 v\u1EC7 sinh"
+    },
+    {
+      "categoryId": "C03",
+      "description": "D\u1EA7u \u0103n, \u0111\u01B0\u1EDDng, g\u1EA1o,...",
+      "id": "C03",
+      "name": "Gia v\u1ECB \u0026 th\u1EF1c ph\u1EA9m c\u01A1 b\u1EA3n"
+    },
+    {
+      "categoryId": "C02",
+      "description": "C\u00E1c lo\u1EA1i m\u00EC \u0103n li\u1EC1n",
+      "id": "C02",
+      "name": "M\u00EC g\u00F3i"
+    },
+    {
+      "categoryId": "C07",
+      "description": "thu\u1ED1c l\u00E1 \u0111i\u1EC7n t\u1EED",
+      "id": "C07",
+      "name": "pod"
+    },
+    {
+      "categoryId": "C04",
+      "description": "B\u00E1nh, k\u1EB9o, snack,...",
+      "id": "C04",
+      "name": "B\u00E1nh k\u1EB9oo"
+    },
+    {
+      "categoryId": "C01",
+      "description": "N\u01B0\u1EDBc ng\u1ECDt, n\u01B0\u1EDBc su\u1ED1i, s\u1EEFa,...",
+      "id": "C01",
+      "name": "\u0110\u1ED3 u\u1ED1ng"
+    },
+    {
+      "categoryId": "C05",
+      "description": "C\u00E1c lo\u1EA1i g\u1EA1o cao c\u1EA5p",
+      "id": "C05",
+      "name": "G\u1EA1o"
+    }
+  ],
+  "stock": [
+    {
+      "id": "ST006",
+      "lastUpdate": "2025-11-22T18:06:33.9047162+07:00",
+      "productId": "P006",
+      "quantity": 118,
+      "stockId": "ST006",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST005",
+      "lastUpdate": "2025-11-16T10:00:00+07:00",
+      "productId": "P005",
+      "quantity": 80,
+      "stockId": "ST005",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST004",
+      "lastUpdate": "2025-11-16T10:00:00+07:00",
+      "productId": "P004",
+      "quantity": 300,
+      "stockId": "ST004",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST011",
+      "lastUpdate": "2025-11-22T19:58:06.109006+07:00",
+      "productId": "P011",
+      "quantity": 100,
+      "stockId": "ST011",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST002",
+      "lastUpdate": "2025-11-22T17:24:06.4109898+07:00",
+      "productId": "P002",
+      "quantity": 180,
+      "stockId": "ST002",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST001",
+      "lastUpdate": "2025-11-22T17:13:32.8403531+07:00",
+      "productId": "P001",
+      "quantity": 90,
+      "stockId": "ST001",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST010",
+      "lastUpdate": "2025-11-16T10:00:00+07:00",
+      "productId": "P010",
+      "quantity": 90,
+      "stockId": "ST010",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST008",
+      "lastUpdate": "2025-11-16T10:00:00+07:00",
+      "productId": "P008",
+      "quantity": 180,
+      "stockId": "ST008",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST009",
+      "lastUpdate": "2025-11-22T19:39:47.2077894+07:00",
+      "productId": "P009",
+      "quantity": 60,
+      "stockId": "ST009",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST003",
+      "lastUpdate": "2025-11-16T10:00:00+07:00",
+      "productId": "P003",
+      "quantity": 150,
+      "stockId": "ST003",
+      "warehouse": "Kho ch\u00EDnh"
+    },
+    {
+      "id": "ST007",
+      "lastUpdate": "2025-11-22T17:11:07.6846113+07:00",
+      "productId": "P007",
+      "quantity": 59,
+      "stockId": "ST007",
+      "warehouse": "Kho ch\u00EDnh"
+    }
+  ],
+  "suppliers": [
+    {
+      "address": "H\u00E0 N\u1ED9i",
+      "contact": "0123456789",
+      "id": "S01",
+      "name": "Vinamilk",
+      "supplierId": "S01"
+    },
+    {
+      "address": "H\u00E0 N\u1ED9i",
+      "contact": "0934567890",
+      "id": "S04",
+      "name": "Acecook Vi\u1EC7t Nam",
+      "supplierId": "S04"
+    },
+    {
+      "address": "H\u00E0 N\u1ED9i",
+      "contact": "0978564321",
+      "id": "S06",
+      "name": "Mondelez Vi\u1EC7t Nam",
+      "supplierId": "S06"
+    },
+    {
+      "address": "TP.HCM",
+      "contact": "0912987654",
+      "id": "S08",
+      "name": "Unilever Vi\u1EC7t Nam",
+      "supplierId": "S08"
+    },
+    {
+      "address": "\u0110\u00E0 N\u1EB5ng",
+      "contact": "0912345678",
+      "id": "S03",
+      "name": "La Vie",
+      "supplierId": "S03"
+    },
+    {
+      "address": "TP.HCM",
+      "contact": "0909123456",
+      "id": "S05",
+      "name": "T\u01B0\u1EDDng An",
+      "supplierId": "S05"
+    },
+    {
+      "address": "Long An",
+      "contact": "0923456789",
+      "id": "S07",
+      "name": "ST25 Rice",
+      "supplierId": "S07"
+    },
+    {
+      "address": "TP.HCM",
+      "contact": "0987654321",
+      "id": "S02",
+      "name": "PepsiCo Vi\u1EC7t Nam",
+      "supplierId": "S02"
+    }
+  ],
+  "orders": [
+    {
+      "id": "O001",
+      "orderDate": "2025-11-15T14:30:00+07:00",
+      "orderId": "O001",
+      "paymentMethod": "cash",
+      "total": 67000,
+      "userId": "U001"
+    },
+    {
+      "id": "O20251122171107593",
+      "orderDate": "2025-11-22T17:11:07.5942629+07:00",
+      "orderId": "O20251122171107593",
+      "paymentMethod": "cash",
+      "status": "paid",
+      "total": 100000,
+      "userId": "U001"
+    },
+    {
+      "id": "O20251122171332813",
+      "orderDate": "2025-11-22T17:13:32.8136646+07:00",
+      "orderId": "O20251122171332813",
+      "paymentMethod": "cash",
+      "status": "paid",
+      "total": 189000,
+      "userId": "U003"
+    },
+    {
+      "id": "O002",
+      "orderDate": "2025-11-15T15:00:00+07:00",
+      "orderId": "O002",
+      "paymentMethod": "cash",
+      "total": 15000,
+      "userId": "U002"
+    },
+    {
+      "id": "O003",
+      "orderDate": "2025-11-22T18:06:33.7550125+07:00",
+      "orderId": "O003",
+      "paymentMethod": "cash",
+      "status": "paid",
+      "total": 161000,
+      "userId": "U003"
+    }
+  ],
+  "order_items": [
+    {
+      "id": "OI20251122180633842",
+      "orderId": "O003",
+      "price": 23000,
+      "productId": "P006",
+      "quantity": 2
+    },
+    {
+      "id": "OI20251122180633852",
+      "orderId": "O003",
+      "price": 115000,
+      "productId": "P009",
+      "quantity": 1
+    },
+    {
+      "id": "OI002",
+      "orderId": "O001",
+      "price": 3500,
+      "productId": "P004",
+      "quantity": 1
+    },
+    {
+      "id": "OI20251122171107639",
+      "orderId": "O20251122171107593",
+      "price": 19000,
+      "productId": "P007",
+      "quantity": 1
+    },
+    {
+      "id": "OI20251122171107636",
+      "orderId": "O20251122171107593",
+      "price": 27000,
+      "productId": "P001",
+      "quantity": 3
+    },
+    {
+      "id": "OI001",
+      "orderId": "O001",
+      "price": 27000,
+      "productId": "P001",
+      "quantity": 2
+    },
+    {
+      "id": "OI20251122171332823",
+      "orderId": "O20251122171332813",
+      "price": 27000,
+      "productId": "P001",
+      "quantity": 7
+    },
+    {
+      "id": "OI003",
+      "orderId": "O002",
+      "price": 19000,
+      "productId": "P007",
+      "quantity": 1
+    }
+  ],
+  "users": [
+    {
+      "accountId": "A002",
+      "fullName": "Nguy\u1EC5n V\u0103n B",
+      "id": "U002",
+      "phone": "0123456789",
+      "role": "cashier",
+      "userId": "U002"
+    },
+    {
+      "accountId": "A20251122174537648",
+      "fullName": "tr\u01B0\u1EDDng",
+      "id": "U20251122174537648",
+      "phone": "09722",
+      "role": "cashier",
+      "userId": "U20251122174537648"
+    },
+    {
+      "accountId": "A003",
+      "fullName": "Nguy\u1EC5n V\u0103n C",
+      "id": "U003",
+      "phone": "0912345678",
+      "role": "admin",
+      "userId": "U003"
+    },
+    {
+      "accountId": "A001",
+      "fullName": "Nguy\u1EC5n V\u0103n A",
+      "id": "U001",
+      "phone": "0912345678",
+      "role": "cashier",
+      "userId": "U001"
+    },
+    {
+      "accountId": "A004",
+      "fullName": "th\u01B0\u01A1ng",
+      "id": "U004",
+      "phone": "12237382",
+      "role": "cashier",
+      "userId": "U004"
+    }
+  ],
+  "accounts": [
+    {
+      "accountId": "A001",
+      "id": "A001",
+      "isActive": true,
+      "password": "i7DPbrmxfQ99IrRW8SElfcElTh8BZlNwR2OD6ndt9BQ=",
+      "role": "cashier",
+      "username": "truong"
+    },
+    {
+      "accountId": "A004",
+      "id": "A004",
+      "isActive": true,
+      "password": "jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=",
+      "role": "cashier",
+      "username": "test"
+    },
+    {
+      "accountId": "A20251122174537648",
+      "id": "A20251122174537648",
+      "isActive": true,
+      "password": "jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=",
+      "role": "cashier",
+      "username": "truong2"
+    },
+    {
+      "accountId": "A003",
+      "id": "A003",
+      "isActive": true,
+      "password": "jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=",
+      "role": "admin",
+      "username": "admin"
+    },
+    {
+      "accountId": "A002",
+      "id": "A002",
+      "isActive": true,
+      "password": "jZae727K08KaOmKSgOaGzww/XVqGr/PKEgIMkjrcbJI=",
+      "role": "cashier",
+      "username": "thuong"
+    }
+  ],
+  "imports": [
+    {
+      "createdAt": "2025-11-22T19:39:47.1489001+07:00",
+      "id": "IMP004",
+      "importDate": "2025-11-22T19:39:00+07:00",
+      "importId": "IMP004",
+      "items": [
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ]
+      ],
+      "note": "nh\u1EADp g\u1EA1o",
+      "status": "completed",
+      "supplierId": "S05",
+      "totalAmount": 132000,
+      "updatedAt": "2025-11-22T19:39:47.1489221+07:00"
+    },
+    {
+      "createdAt": "2025-11-22T19:58:05.9818188+07:00",
+      "id": "IMP005",
+      "importDate": "2025-11-22T19:57:00+07:00",
+      "importId": "IMP005",
+      "items": [
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ]
+      ],
+      "note": "nh\u1EADp nc ng\u1ECDt",
+      "status": "completed",
+      "supplierId": "S02",
+      "totalAmount": 1000000,
+      "updatedAt": "2025-11-22T19:58:20.8445282+07:00"
+    },
+    {
+      "createdAt": "2025-11-20T09:15:00+00:00",
+      "id": "IMP001",
+      "importDate": "2025-11-20T09:15:00+00:00",
+      "importId": "IMP001",
+      "items": [
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ]
+      ],
+      "note": "Nh\u1EADp l\u00F4 s\u1EEFa Vinamilk th\u00E1ng 11",
+      "status": "completed",
+      "supplierId": "S01",
+      "totalAmount": 15400000,
+      "updatedAt": "2025-11-20T09:15:00+00:00"
+    },
+    {
+      "createdAt": "2025-11-25T08:00:00+00:00",
+      "id": "IMP003",
+      "importDate": "2025-11-25T08:00:00+07:00",
+      "importId": "IMP003",
+      "items": [
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ]
+      ],
+      "note": "Ch\u1EDD x\u00E1c nh\u1EADn h\u00E0ng \u0111\u00F4ng l\u1EA1nh",
+      "status": "pending",
+      "supplierId": "S03",
+      "totalAmount": 19650000,
+      "updatedAt": "2025-11-22T19:49:48.2890576+07:00"
+    },
+    {
+      "createdAt": "2025-11-22T14:40:00+00:00",
+      "id": "IMP002",
+      "importDate": "2025-11-22T14:40:00+00:00",
+      "importId": "IMP002",
+      "items": [
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ],
+        [
+          [
+            []
+          ],
+          [
+            []
+          ],
+          [
+            []
+          ]
+        ]
+      ],
+      "note": "Nh\u1EADp m\u00EC g\u00F3i, n\u01B0\u1EDBc ng\u1ECDt \u0111\u1EE3t 2",
+      "status": "completed",
+      "supplierId": "S02",
+      "totalAmount": 8200000,
+      "updatedAt": "2025-11-22T14:40:00+00:00"
+    }
+  ],
+  "price_history": [
+    {
+      "changedBy": "U003",
+      "changedDate": "2025-11-22T16:58:30.1829502+07:00",
+      "id": "PH20251122165830183",
+      "newImportPrice": 8000,
+      "newSellPrice": 13000,
+      "oldImportPrice": 8000,
+      "oldSellPrice": 12000,
+      "productId": "P002"
+    },
+    {
+      "changedBy": "U003",
+      "changedDate": "2025-11-22T17:14:35.5242688+07:00",
+      "id": "PH20251122171435524",
+      "newImportPrice": 15000,
+      "newSellPrice": 20000,
+      "oldImportPrice": 15000,
+      "oldSellPrice": 19000,
+      "productId": "P007"
+    }
+  ],
+  "stock_history": [
+    {
+      "id": "SH20251122180633951",
+      "productId": "P009",
+      "quantityAfter": 49,
+      "quantityBefore": 50,
+      "quantityChange": -1,
+      "referenceId": "O003",
+      "transactionDate": "2025-11-22T18:06:33.95176+07:00",
+      "transactionType": "order"
+    },
+    {
+      "id": "SH20251122172406411",
+      "productId": "P002",
+      "quantityAfter": 180,
+      "quantityBefore": 200,
+      "quantityChange": -20,
+      "referenceId": "EXPORT_20251122172406",
+      "transactionDate": "2025-11-22T17:24:06.4116905+07:00",
+      "transactionType": "export"
+    },
+    {
+      "id": "SH20251122171107685",
+      "productId": "P007",
+      "quantityAfter": 59,
+      "quantityBefore": 60,
+      "quantityChange": -1,
+      "referenceId": "O20251122171107593",
+      "transactionDate": "2025-11-22T17:11:07.6852661+07:00",
+      "transactionType": "order"
+    },
+    {
+      "id": "SH209461",
+      "productId": "P009",
+      "quantityAfter": 60,
+      "quantityBefore": 49,
+      "quantityChange": 11,
+      "referenceId": "IMP004",
+      "transactionDate": "2025-11-22T19:39:47.2212111+07:00",
+      "transactionType": "import"
+    },
+    {
+      "id": "SH207017",
+      "productId": "P011",
+      "quantityAfter": 100,
+      "quantityBefore": 0,
+      "quantityChange": 100,
+      "referenceId": "IMP005",
+      "transactionDate": "2025-11-22T19:58:06.1209318+07:00",
+      "transactionType": "import"
+    },
+    {
+      "id": "SH20251122171107667",
+      "productId": "P001",
+      "quantityAfter": 97,
+      "quantityBefore": 100,
+      "quantityChange": -3,
+      "referenceId": "O20251122171107593",
+      "transactionDate": "2025-11-22T17:11:07.6681145+07:00",
+      "transactionType": "order"
+    },
+    {
+      "id": "SH20251122171332841",
+      "productId": "P001",
+      "quantityAfter": 90,
+      "quantityBefore": 97,
+      "quantityChange": -7,
+      "referenceId": "O20251122171332813",
+      "transactionDate": "2025-11-22T17:13:32.8412089+07:00",
+      "transactionType": "order"
+    },
+    {
+      "id": "SH20251122180633915",
+      "productId": "P006",
+      "quantityAfter": 118,
+      "quantityBefore": 120,
+      "quantityChange": -2,
+      "referenceId": "O003",
+      "transactionDate": "2025-11-22T18:06:33.9154359+07:00",
+      "transactionType": "order"
+    }
+  ]
+}

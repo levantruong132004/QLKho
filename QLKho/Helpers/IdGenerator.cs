@@ -36,27 +36,49 @@ namespace QLKho.Helpers
                     // Format with specified digit count
                     string format = new string('0', digitCount);
                     string newId = $"{prefix}{nextNum.ToString(format)}";
-                    Console.WriteLine($"Generated ID: {newId} for collection {collectionName}");
+                    
+                    // Log to file for debugging
+                    try
+                    {
+                        File.AppendAllText("id_generator_log.txt", 
+                            $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] Generated ID: {newId} for collection {collectionName}, maxNum: {maxNum}, rows: {rows.Count}\n");
+                    }
+                    catch { }
+                    
                     return newId;
                 }
                 catch (Exception queryEx)
                 {
                     // If query fails (collection doesn't exist or is empty), start from 1
-                    Console.WriteLine($"Query failed for {collectionName}: {queryEx.Message}");
                     string format = new string('0', digitCount);
                     string newId = $"{prefix}{1.ToString(format)}";
-                    Console.WriteLine($"Starting new sequence with ID: {newId}");
+                    
+                    // Log to file for debugging
+                    try
+                    {
+                        File.AppendAllText("id_generator_log.txt", 
+                            $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] Query failed for {collectionName}: {queryEx.Message}. Starting with ID: {newId}\n");
+                    }
+                    catch { }
+                    
                     return newId;
                 }
             }
             catch (Exception ex)
             {
                 // Fallback to timestamp-based ID if cluster connection fails
-                Console.WriteLine($"IdGenerator error for {prefix} in {collectionName}: {ex.Message}");
                 var timestamp = DateTime.Now.Ticks;
                 var shortId = (timestamp % 1000000).ToString("D6");
                 string fallbackId = $"{prefix}{shortId}";
-                Console.WriteLine($"Using fallback ID: {fallbackId}");
+                
+                // Log to file for debugging
+                try
+                {
+                    File.AppendAllText("id_generator_log.txt", 
+                        $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] ERROR for {prefix} in {collectionName}: {ex.Message}\nStack: {ex.StackTrace}\nUsing fallback ID: {fallbackId}\n");
+                }
+                catch { }
+                
                 return fallbackId;
             }
         }

@@ -1,45 +1,188 @@
 @model QLKho.Models.Import
 
-<h2>Sửa phiếu nhập hàng</h2>
+<div class="container mt-4">
+    <h2><i class="bi bi-pencil-square"></i> Sửa phiếu nhập hàng</h2>
 
-<form asp-action="Edit" method="post">
-    <input type="hidden" asp-for="id" />
-    <input type="hidden" asp-for="importId" />
-    <input type="hidden" asp-for="createdAt" />
-    
-    <div class="form-group">
-        <label>Mã phiếu nhập</label>
-        <input asp-for="importId" class="form-control" readonly />
+    <div class="card">
+        <div class="card-body">
+            <form id="importEditForm" asp-action="Edit" method="post">
+                <input type="hidden" name="id" value="@Model.id" />
+                <input type="hidden" name="importId" value="@Model.importId" />
+                <input type="hidden" name="createdAt" value="@Model.createdAt.ToString("o")" />
+
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @TempData["ErrorMessage"]
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <label class="form-label">Mã phiếu nhập</label>
+                    <input class="form-control" value="@Model.importId" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="supplierId" class="form-label">Nhà cung cấp <span class="text-danger">*</span></label>
+                    <select name="supplierId" class="form-select" required>
+                        @foreach (var supplier in ViewBag.Suppliers)
+                        {
+                            <option value="@supplier.Value" selected="@(supplier.Value == Model.supplierId)">@supplier.Text</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="importDate" class="form-label">Ngày nhập <span class="text-danger">*</span></label>
+                        <input name="importDate" type="datetime-local" class="form-control" required value="@Model.importDate.ToString("yyyy-MM-ddTHH:mm")" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="status" class="form-label">Trạng thái <span class="text-danger">*</span></label>
+                        <select name="status" class="form-select" required>
+                            <option value="pending" selected="@(Model.status == "pending")">Chờ xác nhận</option>
+                            <option value="completed" selected="@(Model.status == "completed")">Hoàn thành</option>
+                            <option value="cancelled" selected="@(Model.status == "cancelled")">Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Bảng sản phẩm trong phiếu nhập -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="bi bi-list-check"></i> Danh sách sản phẩm nhập</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Mã SP</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Số lượng</th>
+                                    <th>Giá nhập</th>
+                                    <th>Thành tiền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importEditItemsTable">
+                                <tr id="editEmptyRow">
+                                    <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="4" class="text-end">Tổng tiền:</th>
+                                    <th id="editTotalAmount">0 đ</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="note" class="form-label">Ghi chú</label>
+                    <textarea name="note" class="form-control" rows="3">@Model.note</textarea>
+                </div>
+
+                <input type="hidden" id="editImportItemsJson" name="importItemsJson" />
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Cập nhật phiếu nhập
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
-    <div class="form-group">
-        <label>Nhà cung cấp</label>
-        <select asp-for="supplierId" class="form-control" required>
-            @foreach (var supplier in ViewBag.Suppliers)
-            {
-                <option value="@supplier.Value" selected="@(supplier.Value == Model.supplierId)">@supplier.Text</option>
+</div>
+
+<script>
+    let editImportItems = [];
+
+    // Khởi tạo dữ liệu từ Model.items
+    @if (Model.items != null && Model.items.Any())
+    {
+        foreach (var item in Model.items)
+        {
+            <text>
+editImportItems.push({
+    productId: '@item.productId',
+    productName: '@item.productName',
+    quantity: @item.quantity,
+    importPrice: @item.importPrice
+});
+            </text>
+        }
+    }
+
+    function renderEditImportItems() {
+        const tbody = document.getElementById('importEditItemsTable');
+        tbody.innerHTML = '';
+
+        if (editImportItems.length === 0) {
+            tbody.innerHTML = '<tr id="editEmptyRow"><td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td></tr>';
+            document.getElementById('editTotalAmount').textContent = '0 đ';
+            return;
+        }
+
+        let total = 0;
+        editImportItems.forEach((item, index) => {
+            const subtotal = item.quantity * item.importPrice;
+            total += subtotal;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.productId}</td>
+                <td>${item.productName}</td>
+                <td><input type="number" class="form-control form-control-sm" min="1" value="${item.quantity}" onchange="editChangeQuantity(${index}, this.value)" /></td>
+                <td><input type="number" class="form-control form-control-sm" min="0" value="${item.importPrice}" onchange="editChangePrice(${index}, this.value)" /></td>
+                <td>${subtotal.toLocaleString()} đ</td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="editRemoveProduct(${index})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        document.getElementById('editTotalAmount').textContent = total.toLocaleString() + ' đ';
+    }
+
+    function editChangeQuantity(index, value) {
+        const qty = parseInt(value) || 0;
+        if (qty <= 0) return;
+        editImportItems[index].quantity = qty;
+        renderEditImportItems();
+    }
+
+    function editChangePrice(index, value) {
+        const price = parseInt(value) || 0;
+        if (price < 0) return;
+        editImportItems[index].importPrice = price;
+        renderEditImportItems();
+    }
+
+    function editRemoveProduct(index) {
+        editImportItems.splice(index, 1);
+        renderEditImportItems();
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        renderEditImportItems();
+
+        document.getElementById('importEditForm').addEventListener('submit', function (e) {
+            if (editImportItems.length === 0) {
+                e.preventDefault();
+                alert('Vui lòng thêm ít nhất một sản phẩm vào phiếu nhập');
+                return;
             }
-        </select>
-    </div>
-    <div class="form-group">
-        <label>Ngày nhập</label>
-        <input asp-for="importDate" type="datetime-local" class="form-control" required />
-    </div>
-    <div class="form-group">
-        <label>Tổng tiền</label>
-        <input asp-for="totalAmount" type="number" class="form-control" required />
-    </div>
-    <div class="form-group">
-        <label>Trạng thái</label>
-        <select asp-for="status" class="form-control" required>
-            <option value="pending" selected="@(Model.status == "pending")">Chờ xác nhận</option>
-            <option value="completed" selected="@(Model.status == "completed")">Hoàn thành</option>
-            <option value="cancelled" selected="@(Model.status == "cancelled")">Đã hủy</option>
-        </select>
-    </div>
-    <div class="form-group">
-        <label>Ghi chú</label>
-        <textarea asp-for="note" class="form-control" rows="3"></textarea>
-    </div>
-    <button type="submit" class="btn btn-primary">Cập nhật</button>
-    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
-</form>
+
+            document.getElementById('editImportItemsJson').value = JSON.stringify(editImportItems);
+        });
+    });
+</script>

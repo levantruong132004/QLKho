@@ -42,6 +42,10 @@ namespace QLKho.Controllers
         [HttpPost]
         public async Task<IActionResult> Create(Product model)
         {
+            // Bỏ validate cho các trường id sinh tự động
+            ModelState.Remove("id");
+            ModelState.Remove("productId");
+
             // Initialize price object if null
             if (model.price == null)
             {
@@ -77,6 +81,7 @@ namespace QLKho.Controllers
             if (!ModelState.IsValid)
             {
                 await LoadDropdownData();
+                TempData["ErrorMessage"] = "Không thể lưu sản phẩm. Vui lòng kiểm tra lại thông tin.";
                 return View(model);
             }
 
@@ -88,8 +93,9 @@ namespace QLKho.Controllers
             }
             catch (Exception ex)
             {
-                ModelState.AddModelError("", $"Lỗi: {ex.Message}");
                 await LoadDropdownData();
+                TempData["ErrorMessage"] = "Lỗi hệ thống khi lưu sản phẩm: " + ex.Message;
+                ModelState.AddModelError("", $"Lỗi hệ thống: {ex.Message}");
                 return View(model);
             }
         }

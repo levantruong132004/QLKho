@@ -37,16 +37,41 @@ namespace QLKho.Services
             return await result.Rows.ToListAsync();
         }
 
-        public async Task<Product?> GetById(string id)
+        public async Task<Product?> GetById(string productId)
         {
+            if (string.IsNullOrWhiteSpace(productId))
+            {
+                return null;
+            }
+
             try
             {
-                var get = await _collection.GetAsync(id);
-                return get.ContentAs<Product>();
+                // Ưu tiên lấy theo document key = productId
+                var get = await _collection.GetAsync(productId);
+                var product = get.ContentAs<Product>();
+
+                if (string.IsNullOrWhiteSpace(product.id))
+                {
+                    product.id = product.productId ?? productId;
+                }
+
+                return product;
             }
             catch (Couchbase.Core.Exceptions.KeyValue.DocumentNotFoundException)
             {
-                return null;
+                // Fallback: tìm theo field productId trong document (xử lý dữ liệu cũ)
+                var statement = @"SELECT p.*
+                                   FROM `shopdb`.`_default`.`products` p
+                                   WHERE p.productId = $productId
+                                   LIMIT 1";
+
+                var result = await _cluster.QueryAsync<Product>(statement, opts =>
+                {
+                    opts.Parameter("productId", productId);
+                });
+
+                var list = await result.Rows.ToListAsync();
+                return list.FirstOrDefault();
             }
         }
 

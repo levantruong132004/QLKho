@@ -6,6 +6,7 @@ namespace QLKho.Models
     public class ImportItem
     {
         public string productId { get; set; }
+        public string productName { get; set; }
         public int quantity { get; set; }
         public int importPrice { get; set; }
     }
