@@ -1,0 +1,45 @@
+@{
+    var account = ViewBag.Account as QLKho.Models.Account;
+    var user = ViewBag.User as QLKho.Models.User;
+}
+
+<div class="container mt-4">
+    <h2><i class="bi bi-person-circle"></i> Thông tin cá nhân</h2>
+
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Thông tin tài khoản</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Tên đăng nhập</dt>
+                <dd class="col-sm-9">@account?.username</dd>
+                
+                <dt class="col-sm-3">Vai trò</dt>
+                <dd class="col-sm-9">
+                    @if (account?.role == "admin")
+                    {
+                        <span class="badge bg-danger">Admin</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-info">Cashier</span>
+                    }
+                </dd>
+                
+                @if (user != null)
+                {
+                    <dt class="col-sm-3">Họ tên</dt>
+                    <dd class="col-sm-9">@user.fullName</dd>
+                    
+                    <dt class="col-sm-3">Số điện thoại</dt>
+                    <dd class="col-sm-9">@(string.IsNullOrEmpty(user.phone) ? "Chưa cập nhật" : user.phone)</dd>
+                }
+            </dl>
+            
+            <a asp-action="ChangePassword" class="btn btn-primary">
+                <i class="bi bi-key"></i> Đổi mật khẩu
+            </a>
+        </div>
+    </div>
+</div>

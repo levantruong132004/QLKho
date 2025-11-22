@@ -1,0 +1,37 @@
+@model QLKho.Models.Category
+
+<div class="container mt-4">
+    <h2>Thêm danh mục mới</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="name" class="form-label">Tên danh mục <span class="text-danger">*</span></label>
+                    <input asp-for="name" class="form-control" placeholder="Nhập tên danh mục" />
+                    <span asp-validation-for="name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="description" class="form-label">Mô tả</label>
+                    <textarea asp-for="description" class="form-control" rows="3" placeholder="Mô tả về danh mục..."></textarea>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Lưu
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

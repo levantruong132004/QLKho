@@ -1,0 +1,92 @@
+@model List<QLKho.Models.Account>
+
+<div class="container mt-4">
+    <h2>Quản lý tài khoản</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Thêm tài khoản
+        </a>
+    </p>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã TK</th>
+                        <th>Tên đăng nhập</th>
+                        <th>Vai trò</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var account in Model)
+                    {
+                        <tr>
+                            <td>@account.accountId</td>
+                            <td>@account.username</td>
+                            <td>
+                                @if (account.role == "admin")
+                                {
+                                    <span class="badge bg-danger">Admin</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-info">Cashier</span>
+                                }
+                            </td>
+                            <td>
+                                @if (account.isActive)
+                                {
+                                    <span class="badge bg-success">Hoạt động</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Khóa</span>
+                                }
+                            </td>
+                            <td>
+                                @if (account.isActive)
+                                {
+                                    <form asp-action="Deactivate" method="post" style="display:inline;">
+                                        <input type="hidden" name="accountId" value="@account.accountId" />
+                                        <button type="submit" class="btn btn-sm btn-warning" onclick="return confirm('Bạn có chắc muốn vô hiệu hóa tài khoản này?')">
+                                            <i class="bi bi-lock"></i> Khóa
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <form asp-action="Activate" method="post" style="display:inline;">
+                                        <input type="hidden" name="accountId" value="@account.accountId" />
+                                        <button type="submit" class="btn btn-sm btn-success" onclick="return confirm('Bạn có chắc muốn kích hoạt tài khoản này?')">
+                                            <i class="bi bi-unlock"></i> Mở khóa
+                                        </button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

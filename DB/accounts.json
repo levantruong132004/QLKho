@@ -1,0 +1,3 @@
+{"id": "A001", "accountId": "A001",  "username": "van_a", "password": "hashed_password", "role": "cashier", "isActive": true}
+{"id": "A002", "accountId": "A002",  "username": "van_b", "password": "hashed_password", "role": "cashier", "isActive": true}
+{"id": "A003", "accountId": "A003",  "username": "admin", "password": "hashed_password", "role": "admin", "isActive": true}

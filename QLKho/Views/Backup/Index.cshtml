@@ -1,0 +1,83 @@
+@model List<QLKho.Models.BackupInfo>
+
+<div class="container mt-4">
+    <h2>Backup & Restore</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="mb-3">
+        <form method="post" action="/Backup/Create">
+            <button type="submit" class="btn btn-success">
+                <i class="bi bi-cloud-arrow-up"></i> Tạo Backup Mới
+            </button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Danh sách file backup</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tên file</th>
+                            <th>Ngày tạo</th>
+                            <th>Kích thước</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Count == 0)
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center">Chưa có file backup nào</td>
+                            </tr>
+                        }
+                        @foreach (var backup in Model)
+                        {
+                            <tr>
+                                <td><strong>@backup.fileName</strong></td>
+                                <td>@backup.createdDate.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                <td>@((backup.fileSize / 1024).ToString("N0")) KB</td>
+                                <td>
+                                    <a href="/Backup/Download?fileName=@backup.fileName" class="btn btn-sm btn-info">
+                                        <i class="bi bi-download"></i> Tải
+                                    </a>
+                                    <form method="post" action="/Backup/Restore" style="display:inline;" 
+                                          onsubmit="return confirm('Cảnh báo: Dữ liệu hiện tại sẽ bị ghi đè. Bạn có chắc chắn?');">
+                                        <input type="hidden" name="fileName" value="@backup.fileName" />
+                                        <button type="submit" class="btn btn-sm btn-warning">
+                                            <i class="bi bi-arrow-clockwise"></i> Restore
+                                        </button>
+                                    </form>
+                                    <form method="post" action="/Backup/Delete" style="display:inline;" 
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa file backup này?');">
+                                        <input type="hidden" name="fileName" value="@backup.fileName" />
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="bi bi-trash"></i> Xóa
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

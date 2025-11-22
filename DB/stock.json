@@ -1,0 +1,10 @@
+{"id": "ST001", "stockId": "ST001", "productId": "P001", "quantity": 100, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST002", "stockId": "ST002", "productId": "P002", "quantity": 200, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST003", "stockId": "ST003", "productId": "P003", "quantity": 150, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST004", "stockId": "ST004", "productId": "P004", "quantity": 300, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST005", "stockId": "ST005", "productId": "P005", "quantity": 80, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST006", "stockId": "ST006", "productId": "P006", "quantity": 120, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST007", "stockId": "ST007", "productId": "P007", "quantity": 60, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST008", "stockId": "ST008", "productId": "P008", "quantity": 180, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST009", "stockId": "ST009", "productId": "P009", "quantity": 50, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}
+{"id": "ST010", "stockId": "ST010", "productId": "P010", "quantity": 90, "warehouse": "Kho chính", "lastUpdate": "2025-11-16T10:00:00"}

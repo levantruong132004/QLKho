@@ -1,0 +1,95 @@
+@model List<QLKho.Models.Product>
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div class="container mt-4">
+    <h2>Danh sách sản phẩm</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-4">
+            <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Tìm theo mã / tên sản phẩm" />
+        </div>
+        <div class="col-md-4">
+            <select name="categoryId" class="form-select">
+                <option value="">-- Tất cả danh mục --</option>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (SelectListItem item in ViewBag.Categories)
+                    {
+                        <option value="@item.Value" selected="@(ViewBag.SelectedCategoryId == item.Value ? "selected" : null)">@item.Text</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-search"></i> Tìm kiếm
+            </button>
+            <a href="/Product/Create" class="btn btn-success ms-2">
+                <i class="bi bi-plus-circle"></i> Thêm mới
+            </a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Nhà cung cấp</th>
+                    <th>Đơn vị</th>
+                    <th>Giá nhập</th>
+                    <th>Giá bán</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="8" class="text-center">Không có sản phẩm nào</td>
+                    </tr>
+                }
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td>@p.productId</td>
+                        <td>@p.name</td>
+                        <td>@p.categoryId</td>
+                        <td>@p.supplierId</td>
+                        <td>@p.unit</td>
+                        <td>@p.price.importPrice.ToString("N0") VNĐ</td>
+                        <td>@p.price.sellPrice.ToString("N0") VNĐ</td>
+                        <td>
+                            <a href="/Product/Edit/@p.productId" class="btn btn-sm btn-warning" title="Sửa">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="/Product/PriceHistory/@p.productId" class="btn btn-sm btn-info" title="Lịch sử giá">
+                                <i class="bi bi-clock-history"></i>
+                            </a>
+                            <a href="/Product/Delete/@p.productId" class="btn btn-sm btn-danger" title="Xóa">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

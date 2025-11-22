@@ -1,0 +1,32 @@
+@model QLKho.Models.Import
+
+<h2>Xóa phiếu nhập hàng</h2>
+
+<h3>Bạn có chắc muốn xóa phiếu nhập này?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Mã phiếu nhập</dt>
+        <dd class="col-sm-9">@Model.importId</dd>
+        
+        <dt class="col-sm-3">Nhà cung cấp</dt>
+        <dd class="col-sm-9">@Model.supplierId</dd>
+        
+        <dt class="col-sm-3">Ngày nhập</dt>
+        <dd class="col-sm-9">@Model.importDate.ToString("dd/MM/yyyy HH:mm")</dd>
+        
+        <dt class="col-sm-3">Tổng tiền</dt>
+        <dd class="col-sm-9">@Model.totalAmount.ToString("N0") VNĐ</dd>
+        
+        <dt class="col-sm-3">Trạng thái</dt>
+        <dd class="col-sm-9">@Model.status</dd>
+        
+        <dt class="col-sm-3">Ghi chú</dt>
+        <dd class="col-sm-9">@Model.note</dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.id" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

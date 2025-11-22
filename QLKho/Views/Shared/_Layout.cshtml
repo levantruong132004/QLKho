@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hệ thống Quản lý Kho</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/Product/Index">
+                    <i class="bi bi-box-seam"></i> Quản lý Kho
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    @{
+                        var username = HttpContextAccessor.HttpContext?.Session.GetString("Username");
+                        var role = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+                    }
+
+                    <ul class="navbar-nav me-auto">
+                        @if (role == "admin" || role == "cashier")
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="/Product/Index">
+                                    <i class="bi bi-box"></i> Sản phẩm
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="/Stock/Index">
+                                    <i class="bi bi-boxes"></i> Tồn kho
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="/Order/Index">
+                                    <i class="bi bi-receipt"></i> Đơn hàng
+                                </a>
+                            </li>
+                        }
+
+                        @if (role == "admin")
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-gear"></i> Quản lý
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/Category/Index"><i class="bi bi-tags"></i> Danh mục</a></li>
+                                    <li><a class="dropdown-item" href="/Supplier/Index"><i class="bi bi-truck"></i> Nhà cung cấp</a></li>
+                                    <li><a class="dropdown-item" href="/Import/Index"><i class="bi bi-box-arrow-in-down"></i> Nhập hàng</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/AccountManage/Index"><i class="bi bi-people"></i> Tài khoản</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-graph-up"></i> Báo cáo
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="/Report/Revenue"><i class="bi bi-cash-coin"></i> Doanh thu</a></li>
+                                    <li><a class="dropdown-item" href="/Report/TopProducts"><i class="bi bi-star"></i> Sản phẩm bán chạy</a></li>
+                                    <li><a class="dropdown-item" href="/Stock/LowStock"><i class="bi bi-exclamation-triangle"></i> Tồn kho thấp</a></li>
+                                    <li><a class="dropdown-item" href="/Report/ImportCost"><i class="bi bi-currency-dollar"></i> Chi phí nhập</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white" href="/Backup/Index">
+                                    <i class="bi bi-cloud-arrow-up"></i> Backup
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <ul class="navbar-nav">
+                        @if (!string.IsNullOrEmpty(username))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
+                                    <i class="bi bi-person-circle"></i> @username
+                                    <span class="badge bg-light text-primary">@role</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><a class="dropdown-item" href="/Profile/Index"><i class="bi bi-person"></i> Thông tin cá nhân</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="/Account/Logout"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - QLKho - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

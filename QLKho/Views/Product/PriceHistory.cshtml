@@ -1,0 +1,81 @@
+@model List<QLKho.Models.PriceHistory>
+
+<div class="container mt-4">
+    <h2>Lịch sử thay đổi giá</h2>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>Thông tin sản phẩm</h5>
+            <p><strong>Mã:</strong> @ViewBag.Product.productId</p>
+            <p><strong>Tên:</strong> @ViewBag.Product.name</p>
+            <p><strong>Giá nhập hiện tại:</strong> @ViewBag.Product.price.importPrice.ToString("N0") VNĐ</p>
+            <p><strong>Giá bán hiện tại:</strong> @ViewBag.Product.price.sellPrice.ToString("N0") VNĐ</p>
+        </div>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle"></i> Chưa có lịch sử thay đổi giá cho sản phẩm này.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Ngày thay đổi</th>
+                        <th>Giá nhập cũ</th>
+                        <th>Giá nhập mới</th>
+                        <th>Giá bán cũ</th>
+                        <th>Giá bán mới</th>
+                        <th>Người thay đổi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var h in Model)
+                    {
+                        <tr>
+                            <td>@h.changedDate.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                            <td>@h.oldImportPrice.ToString("N0") VNĐ</td>
+                            <td>
+                                @h.newImportPrice.ToString("N0") VNĐ
+                                @if (h.newImportPrice > h.oldImportPrice)
+                                {
+                                    <span class="badge bg-danger">↑</span>
+                                }
+                                else if (h.newImportPrice < h.oldImportPrice)
+                                {
+                                    <span class="badge bg-success">↓</span>
+                                }
+                            </td>
+                            <td>@h.oldSellPrice.ToString("N0") VNĐ</td>
+                            <td>
+                                @h.newSellPrice.ToString("N0") VNĐ
+                                @if (h.newSellPrice > h.oldSellPrice)
+                                {
+                                    <span class="badge bg-danger">↑</span>
+                                }
+                                else if (h.newSellPrice < h.oldSellPrice)
+                                {
+                                    <span class="badge bg-success">↓</span>
+                                }
+                            </td>
+                            <td>@h.changedBy</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    <div class="mt-3">
+        <a href="/Product/Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+        <a href="/Product/Edit/@ViewBag.Product.productId" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Sửa sản phẩm
+        </a>
+    </div>
+</div>

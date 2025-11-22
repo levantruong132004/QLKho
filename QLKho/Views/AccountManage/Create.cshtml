@@ -1,0 +1,54 @@
+@model QLKho.Models.Account
+
+<div class="container mt-4">
+    <h2>Tạo tài khoản mới</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label class="form-label">Tên đăng nhập <span class="text-danger">*</span></label>
+                    <input asp-for="username" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mật khẩu <span class="text-danger">*</span></label>
+                    <input asp-for="password" type="password" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Vai trò <span class="text-danger">*</span></label>
+                    <select asp-for="role" class="form-select" required>
+                        <option value="">-- Chọn vai trò --</option>
+                        <option value="admin">Admin</option>
+                        <option value="cashier">Cashier</option>
+                    </select>
+                </div>
+                <hr />
+                <h5>Thông tin người dùng</h5>
+                <div class="mb-3">
+                    <label class="form-label">Họ tên <span class="text-danger">*</span></label>
+                    <input name="fullName" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Số điện thoại</label>
+                    <input name="phone" class="form-control" />
+                </div>
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Tạo tài khoản
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

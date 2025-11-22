@@ -1,0 +1,26 @@
+@model QLKho.Models.Account
+
+<h2>Xóa tài khoản</h2>
+
+<h3>Bạn có chắc muốn xóa tài khoản này?</h3>
+<div>
+    <dl class="row">
+        <dt class="col-sm-3">Mã tài khoản</dt>
+        <dd class="col-sm-9">@Model.accountId</dd>
+        
+        <dt class="col-sm-3">Tên đăng nhập</dt>
+        <dd class="col-sm-9">@Model.username</dd>
+        
+        <dt class="col-sm-3">Vai trò</dt>
+        <dd class="col-sm-9">@Model.role</dd>
+        
+        <dt class="col-sm-3">Trạng thái</dt>
+        <dd class="col-sm-9">@(Model.isActive ? "Hoạt động" : "Khóa")</dd>
+    </dl>
+    
+    <form asp-action="Delete" method="post">
+        <input type="hidden" name="id" value="@Model.id" />
+        <button type="submit" class="btn btn-danger">Xóa</button>
+        <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+    </form>
+</div>

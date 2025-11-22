@@ -1,0 +1,251 @@
+@model QLKho.Models.Import
+
+<div class="container mt-4">
+    <h2><i class="bi bi-box-arrow-in-down"></i> Tạo phiếu nhập hàng</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form id="importForm" asp-action="Create" method="post">
+                <div class="mb-3">
+                    <label asp-for="supplierId" class="form-label">Nhà cung cấp <span class="text-danger">*</span></label>
+                    <select asp-for="supplierId" class="form-select" required>
+                        <option value="">-- Chọn nhà cung cấp --</option>
+                        @foreach (var supplier in ViewBag.Suppliers)
+                        {
+                            <option value="@supplier.Value">@supplier.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="importDate" class="form-label">Ngày nhập <span class="text-danger">*</span></label>
+                        <input asp-for="importDate" type="datetime-local" class="form-control" required value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="status" class="form-label">Trạng thái <span class="text-danger">*</span></label>
+                        <select asp-for="status" class="form-select" required>
+                            <option value="pending">Chờ xác nhận</option>
+                            <option value="completed" selected>Hoàn thành</option>
+                            <option value="cancelled">Đã hủy</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Product Selection Section -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="bi bi-cart-plus"></i> Thêm sản phẩm nhập</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-md-5">
+                                <label class="form-label">Tìm sản phẩm</label>
+                                <input type="text" id="productSearch" class="form-control" placeholder="Nhập tên hoặc mã sản phẩm..." />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Số lượng nhập</label>
+                                <input type="number" id="productQuantity" class="form-control" min="1" value="1" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Giá nhập</label>
+                                <input type="number" id="productPrice" class="form-control" min="0" value="0" />
+                            </div>
+                            <div class="col-md-1">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="button" class="btn btn-success w-100" onclick="addProduct()">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="productResults" class="list-group mb-3" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Selected Products Table -->
+                <div class="card mb-3">
+                    <div class="card-header bg-light">
+                        <h5 class="mb-0"><i class="bi bi-list-check"></i> Danh sách sản phẩm nhập</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Mã SP</th>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Số lượng</th>
+                                    <th>Giá nhập</th>
+                                    <th>Thành tiền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="importItemsTable">
+                                <tr id="emptyRow">
+                                    <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="4" class="text-end">Tổng tiền:</th>
+                                    <th id="totalAmount">0 đ</th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="note" class="form-label">Ghi chú</label>
+                    <textarea asp-for="note" class="form-control" rows="3"></textarea>
+                </div>
+
+                <input type="hidden" id="importItemsJson" name="importItemsJson" />
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Tạo phiếu nhập
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedProduct = null;
+    let importItems = [];
+
+    // Search products
+    document.getElementById('productSearch').addEventListener('input', async function(e) {
+        const keyword = e.target.value;
+        if (keyword.length < 2) {
+            document.getElementById('productResults').style.display = 'none';
+            return;
+        }
+
+        const response = await fetch(`/Import/SearchProduct?keyword=${keyword}`);
+        const products = await response.json();
+
+        const resultsDiv = document.getElementById('productResults');
+        resultsDiv.innerHTML = '';
+
+        if (products.length > 0) {
+            products.forEach(product => {
+                const item = document.createElement('a');
+                item.href = '#';
+                item.className = 'list-group-item list-group-item-action';
+                item.innerHTML = `<strong>${product.productId}</strong> - ${product.name} (Giá nhập: ${product.price.importPrice.toLocaleString()} đ)`;
+                item.onclick = (e) => {
+                    e.preventDefault();
+                    selectProduct(product);
+                };
+                resultsDiv.appendChild(item);
+            });
+            resultsDiv.style.display = 'block';
+        } else {
+            resultsDiv.style.display = 'none';
+        }
+    });
+
+    function selectProduct(product) {
+        selectedProduct = product;
+        document.getElementById('productSearch').value = `${product.productId} - ${product.name}`;
+        document.getElementById('productPrice').value = product.price.importPrice;
+        document.getElementById('productResults').style.display = 'none';
+    }
+
+    function addProduct() {
+        if (!selectedProduct) {
+            alert('Vui lòng chọn sản phẩm');
+            return;
+        }
+
+        const quantity = parseInt(document.getElementById('productQuantity').value);
+        const price = parseInt(document.getElementById('productPrice').value);
+
+        if (quantity <= 0) {
+            alert('Số lượng phải lớn hơn 0');
+            return;
+        }
+
+        if (price <= 0) {
+            alert('Giá nhập phải lớn hơn 0');
+            return;
+        }
+
+        // Check if product already exists
+        const existingIndex = importItems.findIndex(item => item.productId === selectedProduct.productId);
+        if (existingIndex >= 0) {
+            importItems[existingIndex].quantity += quantity;
+            importItems[existingIndex].importPrice = price;
+        } else {
+            importItems.push({
+                productId: selectedProduct.productId,
+                productName: selectedProduct.name,
+                quantity: quantity,
+                importPrice: price
+            });
+        }
+
+        renderImportItems();
+
+        // Reset form
+        selectedProduct = null;
+        document.getElementById('productSearch').value = '';
+        document.getElementById('productQuantity').value = 1;
+        document.getElementById('productPrice').value = 0;
+    }
+
+    function removeProduct(index) {
+        importItems.splice(index, 1);
+        renderImportItems();
+    }
+
+    function renderImportItems() {
+        const tbody = document.getElementById('importItemsTable');
+        tbody.innerHTML = '';
+
+        if (importItems.length === 0) {
+            tbody.innerHTML = '<tr id="emptyRow"><td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td></tr>';
+            document.getElementById('totalAmount').textContent = '0 đ';
+            return;
+        }
+
+        let total = 0;
+        importItems.forEach((item, index) => {
+            const subtotal = item.quantity * item.importPrice;
+            total += subtotal;
+
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.productId}</td>
+                <td>${item.productName}</td>
+                <td>${item.quantity}</td>
+                <td>${item.importPrice.toLocaleString()} đ</td>
+                <td>${subtotal.toLocaleString()} đ</td>
+                <td>
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeProduct(${index})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            `;
+            tbody.appendChild(row);
+        });
+
+        document.getElementById('totalAmount').textContent = total.toLocaleString() + ' đ';
+    }
+
+    // Submit form
+    document.getElementById('importForm').addEventListener('submit', function(e) {
+        if (importItems.length === 0) {
+            e.preventDefault();
+            alert('Vui lòng thêm ít nhất một sản phẩm vào phiếu nhập');
+            return;
+        }
+
+        document.getElementById('importItemsJson').value = JSON.stringify(importItems);
+    });
+</script>

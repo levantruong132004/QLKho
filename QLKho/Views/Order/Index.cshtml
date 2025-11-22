@@ -1,0 +1,77 @@
+@model List<QLKho.Models.Order>
+
+<div class="container mt-4">
+    <h2>Quản lý đơn hàng</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="mb-3">
+        <a href="/Order/Create" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Tạo đơn hàng mới
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã đơn hàng</th>
+                    <th>Người tạo</th>
+                    <th>Ngày tạo</th>
+                    <th>Tổng tiền</th>
+                    <th>Thanh toán</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="7" class="text-center">Chưa có đơn hàng nào</td>
+                    </tr>
+                }
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td><strong>@o.orderId</strong></td>
+                        <td>@o.userId</td>
+                        <td>@o.orderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><strong>@o.total.ToString("N0") VNĐ</strong></td>
+                        <td>
+                            @if (o.paymentMethod == "cash")
+                            {
+                                <span class="badge bg-success">Tiền mặt</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-info">@o.paymentMethod</span>
+                            }
+                        </td>
+                        <td>
+                            @if (o.status == "paid")
+                            {
+                                <span class="badge bg-success">Đã thanh toán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">Chưa thanh toán</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Order/Details/@o.orderId" class="btn btn-sm btn-info" title="Chi tiết">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

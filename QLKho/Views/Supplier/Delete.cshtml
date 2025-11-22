@@ -1,0 +1,68 @@
+@model QLKho.Models.Supplier
+
+<div class="container mt-4">
+    <h2>Xóa nhà cung cấp</h2>
+
+    <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+            <h5 class="mb-0">
+                <i class="bi bi-exclamation-triangle"></i> Cảnh báo
+            </h5>
+        </div>
+        <div class="card-body">
+            @if (ViewBag.ProductCount > 0)
+            {
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle"></i> 
+                    <strong>Không thể xóa nhà cung cấp này!</strong><br />
+                    Hiện có <strong>@ViewBag.ProductCount sản phẩm</strong> đang sử dụng nhà cung cấp này.
+                </div>
+            }
+            else
+            {
+                <h5>Bạn có chắc chắn muốn xóa nhà cung cấp này?</h5>
+                <p class="text-muted">Hành động này không thể hoàn tác!</p>
+            }
+
+            <div class="table-responsive mt-3">
+                <table class="table table-bordered">
+                    <tr>
+                        <th width="200">Mã nhà cung cấp:</th>
+                        <td>@Model.supplierId</td>
+                    </tr>
+                    <tr>
+                        <th>Tên nhà cung cấp:</th>
+                        <td>@Model.name</td>
+                    </tr>
+                    <tr>
+                        <th>Liên hệ:</th>
+                        <td>@Model.contact</td>
+                    </tr>
+                    <tr>
+                        <th>Địa chỉ:</th>
+                        <td>@Model.address</td>
+                    </tr>
+                </table>
+            </div>
+
+            @if (ViewBag.ProductCount > 0)
+            {
+                <a href="/Supplier" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại
+                </a>
+            }
+            else
+            {
+                <form method="post" onsubmit="return confirm('Bạn có chắc chắn muốn xóa nhà cung cấp này?');">
+                    <input type="hidden" name="id" value="@Model.supplierId" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-trash"></i> Xác nhận xóa
+                    </button>
+                    <a href="/Supplier" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </form>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+@{
+    ViewData["Title"] = "Xuất kho";
+}
+
+<div class="container mt-4">
+    <h2>Xuất kho</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Mã sản phẩm <span class="text-danger">*</span></label>
+                    <input name="productId" class="form-control" placeholder="Nhập mã sản phẩm" required />
+                    <small class="text-muted">VD: P001, P002...</small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số lượng xuất <span class="text-danger">*</span></label>
+                    <input name="quantity" type="number" class="form-control" min="1" placeholder="0" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ghi chú</label>
+                    <textarea name="note" class="form-control" rows="3" placeholder="Lý do xuất kho..."></textarea>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> 
+                    Hệ thống sẽ tự động kiểm tra tồn kho trước khi xuất
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-warning">
+                        <i class="bi bi-box-arrow-right"></i> Xuất kho
+                    </button>
+                    <a href="/Stock/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

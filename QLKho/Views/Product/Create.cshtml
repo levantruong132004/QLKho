@@ -1,0 +1,79 @@
+@model QLKho.Models.Product
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div class="container mt-4">
+    <h2>Thêm Sản Phẩm Mới</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post" asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="name" class="form-label">Tên sản phẩm <span class="text-danger">*</span></label>
+                    <input asp-for="name" class="form-control" placeholder="Nhập tên sản phẩm" />
+                    <span asp-validation-for="name" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="categoryId" class="form-label">Danh mục <span class="text-danger">*</span></label>
+                        <select asp-for="categoryId" class="form-select">
+                            <option value="">-- Chọn danh mục --</option>
+                            @foreach (SelectListItem item in ViewBag.Categories)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="categoryId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="supplierId" class="form-label">Nhà cung cấp <span class="text-danger">*</span></label>
+                        <select asp-for="supplierId" class="form-select">
+                            <option value="">-- Chọn nhà cung cấp --</option>
+                            @foreach (SelectListItem item in ViewBag.Suppliers)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="supplierId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="unit" class="form-label">Đơn vị tính <span class="text-danger">*</span></label>
+                    <input asp-for="unit" class="form-control" placeholder="VD: hộp, chai, gói, kg..." />
+                    <span asp-validation-for="unit" class="text-danger"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="price.importPrice" class="form-label">Giá nhập <span class="text-danger">*</span></label>
+                        <input asp-for="price.importPrice" type="number" class="form-control" placeholder="0" min="1" />
+                        <span asp-validation-for="price.importPrice" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="price.sellPrice" class="form-label">Giá bán <span class="text-danger">*</span></label>
+                        <input asp-for="price.sellPrice" type="number" class="form-control" placeholder="0" min="1" />
+                        <span asp-validation-for="price.sellPrice" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Lưu
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

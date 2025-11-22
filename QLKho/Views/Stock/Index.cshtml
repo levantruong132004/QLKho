@@ -1,0 +1,98 @@
+@model List<QLKho.Models.Stock>
+
+<div class="container mt-4">
+    <h2>Quản lý tồn kho</h2>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <form method="get" class="row g-3 mb-3">
+        <div class="col-md-6">
+            <select name="warehouse" class="form-select">
+                <option value="">-- Tất cả kho --</option>
+                @if (ViewBag.Warehouses != null)
+                {
+                    foreach (var w in ViewBag.Warehouses)
+                    {
+                        <option value="@w" selected="@(ViewBag.SelectedWarehouse == w ? "selected" : null)">@w</option>
+                    }
+                }
+            </select>
+        </div>
+        <div class="col-md-6">
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-filter"></i> Lọc
+            </button>
+            <a href="/Stock/Export" class="btn btn-warning ms-2">
+                <i class="bi bi-box-arrow-right"></i> Xuất kho
+            </a>
+            <a href="/Stock/LowStock" class="btn btn-danger ms-2">
+                <i class="bi bi-exclamation-triangle"></i> Cảnh báo tồn thấp
+            </a>
+        </div>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Kho</th>
+                    <th>Cập nhật lần cuối</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">Không có dữ liệu tồn kho</td>
+                    </tr>
+                }
+                @foreach (var st in Model)
+                {
+                    var statusClass = st.quantity <= 20 ? "table-danger" : (st.quantity <= 50 ? "table-warning" : "");
+                    <tr class="@statusClass">
+                        <td>@st.productId</td>
+                        <td><strong>@st.quantity</strong></td>
+                        <td>@st.warehouse</td>
+                        <td>@st.lastUpdate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (st.quantity <= 20)
+                            {
+                                <span class="badge bg-danger">Rất thấp</span>
+                            }
+                            else if (st.quantity <= 50)
+                            {
+                                <span class="badge bg-warning text-dark">Thấp</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-success">Bình thường</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Stock/History/@st.productId" class="btn btn-sm btn-info" title="Lịch sử">
+                                <i class="bi bi-clock-history"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

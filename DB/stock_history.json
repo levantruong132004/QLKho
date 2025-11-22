@@ -1,0 +1,10 @@
+{
+    "id": "SH20251122001",
+    "productId": "P001",
+    "transactionType": "import",
+    "quantityChange": 50,
+    "quantityBefore": 100,
+    "quantityAfter": 150,
+    "referenceId": "I20251122001",
+    "transactionDate": "2025-11-22T10:30:00"
+}

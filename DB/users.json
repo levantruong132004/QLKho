@@ -1,0 +1,3 @@
+{"id": "U001", "userId": "U001", "accountId": "A001", "fullName": "Nguyễn Văn A", "phone": "0912345678", "role": "cashier"}
+{"id": "U002", "userId": "U002", "accountId": "A002", "fullName": "Nguyễn Văn B", "phone": "0123456789", "role": "cashier"}
+{"id": "U003", "userId": "U003", "accountId": "A003", "fullName": "Nguyễn Văn C", "phone": "0912345678", "role": "admin"}

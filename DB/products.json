@@ -1,0 +1,10 @@
+{"id": "P001", "productId": "P001", "name": "Sữa tươi Vinamilk 180ml", "categoryId": "C01", "supplierId": "S01", "unit": "hộp", "price": { "importPrice": 22000, "sellPrice": 27000 }}
+{"id": "P002", "productId": "P002", "name": "Coca Cola lon 330ml", "categoryId": "C01", "supplierId": "S02", "unit": "lon", "price": { "importPrice": 8000, "sellPrice": 12000 }}
+{"id": "P003", "productId": "P003", "name": "Nước suối La Vie 500ml", "categoryId": "C01", "supplierId": "S03", "unit": "chai", "price": { "importPrice": 4000, "sellPrice": 7000 }}
+{"id": "P004", "productId": "P004", "name": "Mì Hảo Hảo Tôm Chua Cay", "categoryId": "C02", "supplierId": "S04", "unit": "gói", "price": { "importPrice": 2500, "sellPrice": 3500 }}
+{"id": "P005", "productId": "P005", "name": "Dầu ăn Tường An 1L", "categoryId": "C03", "supplierId": "S05", "unit": "chai", "price": { "importPrice": 38000, "sellPrice": 47000 }}
+{"id": "P006", "productId": "P006", "name": "Đường trắng Biên Hòa 1kg", "categoryId": "C03", "supplierId": "S05", "unit": "gói", "price": { "importPrice": 19000, "sellPrice": 23000 }}
+{"id": "P007", "productId": "P007", "name": "Bánh Oreo 133g", "categoryId": "C04", "supplierId": "S06", "unit": "gói", "price": { "importPrice": 15000, "sellPrice": 19000 }}
+{"id": "P008", "productId": "P008", "name": "Trà xanh Không Độ", "categoryId": "C01", "supplierId": "S02", "unit": "chai", "price": { "importPrice": 7000, "sellPrice": 10000 }}
+{"id": "P009", "productId": "P009", "name": "Gạo ST25 5kg", "categoryId": "C05", "supplierId": "S07", "unit": "bao", "price": { "importPrice": 95000, "sellPrice": 115000 }}
+{"id": "P010", "productId": "P010", "name": "Nước rửa chén Sunlight 750ml", "categoryId": "C06", "supplierId": "S08", "unit": "chai", "price": { "importPrice": 18000, "sellPrice": 23000 }}

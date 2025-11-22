@@ -1,0 +1,45 @@
+@model QLKho.Models.Supplier
+
+<div class="container mt-4">
+    <h2>Sửa nhà cung cấp</h2>
+
+    <div class="card">
+        <div class="card-body">
+            <form method="post">
+                <input type="hidden" name="id" value="@Model.id" />
+                <input type="hidden" name="supplierId" value="@Model.supplierId" />
+                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mã nhà cung cấp</label>
+                    <input class="form-control" value="@Model.supplierId" disabled />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Tên nhà cung cấp <span class="text-danger">*</span></label>
+                    <input name="name" class="form-control" value="@Model.name" required />
+                    <span asp-validation-for="name" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Số điện thoại</label>
+                    <input name="contact" class="form-control" value="@Model.contact" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Địa chỉ</label>
+                    <textarea name="address" class="form-control" rows="3">@Model.address</textarea>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-save"></i> Cập nhật
+                    </button>
+                    <a href="/Supplier/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

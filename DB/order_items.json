@@ -1,0 +1,3 @@
+{"id": "OI001", "orderId": "O001", "productId": "P001", "quantity": 2, "price": 27000}
+{"id": "OI002", "orderId": "O001", "productId": "P004", "quantity": 1, "price": 3500}
+{"id": "OI003", "orderId": "O002", "productId": "P007", "quantity": 1, "price": 19000}

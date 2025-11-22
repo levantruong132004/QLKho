@@ -1,0 +1,229 @@
+@{
+    ViewData["Title"] = "Tạo đơn hàng";
+}
+
+<div class="container mt-4">
+    <h2>Tạo đơn hàng mới</h2>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form id="orderForm" method="post" action="/Order/Create">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Phương thức thanh toán</label>
+                        <select name="paymentMethod" class="form-select">
+                            <option value="cash">Tiền mặt</option>
+                            <option value="card">Thẻ</option>
+                            <option value="transfer">Chuyển khoản</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Trạng thái</label>
+                        <select name="status" class="form-select">
+                            <option value="paid">Đã thanh toán</option>
+                            <option value="unpaid">Chưa thanh toán</option>
+                        </select>
+                    </div>
+                </div>
+
+                <hr />
+
+                <h5>Thêm sản phẩm</h5>
+                <div class="row mb-3">
+                    <div class="col-md-5">
+                        <input type="text" id="searchProduct" class="form-control" placeholder="Tìm sản phẩm theo mã hoặc tên..." />
+                        <div id="searchResults" class="list-group mt-2" style="max-height: 200px; overflow-y: auto;"></div>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="number" id="productQuantity" class="form-control" placeholder="Số lượng" min="1" value="1" />
+                    </div>
+                    <div class="col-md-4">
+                        <button type="button" id="btnAddProduct" class="btn btn-primary">
+                            <i class="bi bi-plus"></i> Thêm vào đơn
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Mã SP</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Đơn giá</th>
+                                <th>Số lượng</th>
+                                <th>Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="orderItemsTable">
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="4" class="text-end">Tổng cộng:</th>
+                                <th id="totalAmount">0 VNĐ</th>
+                                <th></th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <input type="hidden" name="orderItemsJson" id="orderItemsJson" />
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-success" id="btnSubmit">
+                        <i class="bi bi-save"></i> Tạo đơn hàng
+                    </button>
+                    <a href="/Order/Index" class="btn btn-secondary">
+                        <i class="bi bi-x-circle"></i> Hủy
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+let selectedProduct = null;
+let orderItems = [];
+
+// Search product
+document.getElementById('searchProduct').addEventListener('input', async function(e) {
+    const keyword = e.target.value;
+    if (keyword.length < 2) {
+        document.getElementById('searchResults').innerHTML = '';
+        return;
+    }
+
+    const response = await fetch(`/Order/SearchProduct?keyword=${keyword}`);
+    const products = await response.json();
+
+    let html = '';
+    products.forEach(p => {
+        html += `<a href="#" class="list-group-item list-group-item-action" data-product='${JSON.stringify(p)}'>
+            <strong>${p.productId}</strong> - ${p.name} - <span class="text-success">${p.price.sellPrice.toLocaleString()} VNĐ</span>
+        </a>`;
+    });
+
+    document.getElementById('searchResults').innerHTML = html;
+
+    // Add click event to search results
+    document.querySelectorAll('#searchResults a').forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.preventDefault();
+            selectedProduct = JSON.parse(this.dataset.product);
+            document.getElementById('searchProduct').value = `${selectedProduct.productId} - ${selectedProduct.name}`;
+            document.getElementById('searchResults').innerHTML = '';
+        });
+    });
+});
+
+// Add product to order
+document.getElementById('btnAddProduct').addEventListener('click', async function() {
+    if (!selectedProduct) {
+        alert('Vui lòng chọn sản phẩm');
+        return;
+    }
+
+    const quantity = parseInt(document.getElementById('productQuantity').value);
+    if (quantity <= 0) {
+        alert('Số lượng phải lớn hơn 0');
+        return;
+    }
+
+    // Check stock
+    const stockResponse = await fetch(`/Order/GetProductStock?productId=${selectedProduct.productId}`);
+    const stockData = await stockResponse.json();
+
+    if (stockData.quantity < quantity) {
+        alert(`Tồn kho không đủ. Chỉ còn ${stockData.quantity} sản phẩm`);
+        return;
+    }
+
+    // Check if product already in order
+    const existingItem = orderItems.find(item => item.productId === selectedProduct.productId);
+    if (existingItem) {
+        existingItem.quantity += quantity;
+    } else {
+        orderItems.push({
+            productId: selectedProduct.productId,
+            productName: selectedProduct.name,
+            price: selectedProduct.price.sellPrice,
+            quantity: quantity
+        });
+    }
+
+    renderOrderItems();
+    selectedProduct = null;
+    document.getElementById('searchProduct').value = '';
+    document.getElementById('productQuantity').value = '1';
+});
+
+function renderOrderItems() {
+    const tbody = document.getElementById('orderItemsTable');
+    if (orderItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Chưa có sản phẩm nào</td></tr>';
+        document.getElementById('totalAmount').textContent = '0 VNĐ';
+        return;
+    }
+
+    let html = '';
+    let total = 0;
+
+    orderItems.forEach((item, index) => {
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        html += `<tr>
+            <td>${item.productId}</td>
+            <td>${item.productName}</td>
+            <td>${item.price.toLocaleString()} VNĐ</td>
+            <td>
+                <input type="number" class="form-control form-control-sm" value="${item.quantity}" min="1" 
+                    onchange="updateQuantity(${index}, this.value)" style="width: 80px;" />
+            </td>
+            <td>${subtotal.toLocaleString()} VNĐ</td>
+            <td>
+                <button type="button" class="btn btn-sm btn-danger" onclick="removeItem(${index})">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    tbody.innerHTML = html;
+    document.getElementById('totalAmount').textContent = total.toLocaleString() + ' VNĐ';
+}
+
+function updateQuantity(index, newQuantity) {
+    orderItems[index].quantity = parseInt(newQuantity);
+    renderOrderItems();
+}
+
+function removeItem(index) {
+    orderItems.splice(index, 1);
+    renderOrderItems();
+}
+
+// Submit form
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    if (orderItems.length === 0) {
+        e.preventDefault();
+        alert('Vui lòng thêm ít nhất một sản phẩm vào đơn hàng');
+        return;
+    }
+
+    document.getElementById('orderItemsJson').value = JSON.stringify(orderItems);
+});
+</script>

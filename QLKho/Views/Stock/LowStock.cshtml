@@ -1,0 +1,73 @@
+@model List<QLKho.Models.Stock>
+
+<div class="container mt-4">
+    <h2>Cảnh báo tồn kho thấp</h2>
+
+    <div class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i> 
+        Danh sách các sản phẩm có số lượng tồn kho ≤ 50
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Mã sản phẩm</th>
+                    <th>Số lượng</th>
+                    <th>Kho</th>
+                    <th>Cập nhật lần cuối</th>
+                    <th>Mức độ</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-success">
+                            <i class="bi bi-check-circle"></i> Tất cả sản phẩm đều có tồn kho đủ
+                        </td>
+                    </tr>
+                }
+                @foreach (var st in Model)
+                {
+                    var rowClass = st.quantity <= 20 ? "table-danger" : "table-warning";
+                    <tr class="@rowClass">
+                        <td>@st.productId</td>
+                        <td><strong>@st.quantity</strong></td>
+                        <td>@st.warehouse</td>
+                        <td>@st.lastUpdate.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>
+                            @if (st.quantity <= 20)
+                            {
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-exclamation-circle"></i> Rất thấp
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-warning text-dark">
+                                    <i class="bi bi-exclamation-triangle"></i> Thấp
+                                </span>
+                            }
+                        </td>
+                        <td>
+                            <a href="/Stock/History/@st.productId" class="btn btn-sm btn-info" title="Lịch sử">
+                                <i class="bi bi-clock-history"></i>
+                            </a>
+                            <a asp-controller="Import" asp-action="Index" class="btn btn-sm btn-success" title="Nhập thêm">
+                                <i class="bi bi-box-arrow-in-down"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-3">
+        <a href="/Stock/Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+</div>

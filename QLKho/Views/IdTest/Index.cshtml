@@ -1,0 +1,65 @@
+@{
+    ViewData["Title"] = "Test ID Generator";
+}
+
+<div class="container mt-4">
+    <h2>Test ID Generator</h2>
+    
+    <div class="card">
+        <div class="card-body">
+            <button class="btn btn-primary" onclick="testIds()">Test Generate IDs</button>
+            <button class="btn btn-secondary" onclick="testCouchbase()">Test Couchbase Connection</button>
+            
+            <div id="results" class="mt-4"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    async function testIds() {
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = '<div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>';
+        
+        try {
+            const response = await fetch('/IdTest/GenerateIds');
+            const data = await response.json();
+            
+            let html = '<h4>Generated IDs:</h4><table class="table table-bordered"><thead><tr><th>Type</th><th>ID</th></tr></thead><tbody>';
+            
+            for (const [key, value] of Object.entries(data)) {
+                const rowClass = value.startsWith('ERROR') ? 'table-danger' : 'table-success';
+                html += `<tr class="${rowClass}"><td>${key}</td><td>${value}</td></tr>`;
+            }
+            
+            html += '</tbody></table>';
+            resultsDiv.innerHTML = html;
+        } catch (error) {
+            resultsDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+        }
+    }
+    
+    async function testCouchbase() {
+        const resultsDiv = document.getElementById('results');
+        resultsDiv.innerHTML = '<div class="spinner-border" role="status"><span class="visually-hidden">Loading...</span></div>';
+        
+        try {
+            const response = await fetch('/IdTest/TestConnection');
+            const data = await response.json();
+            
+            let html = '<h4>Couchbase Connection Test:</h4>';
+            html += `<div class="alert ${data.success ? 'alert-success' : 'alert-danger'}">${data.message}</div>`;
+            
+            if (data.collections) {
+                html += '<h5>Collections:</h5><ul class="list-group">';
+                data.collections.forEach(col => {
+                    html += `<li class="list-group-item">${col}</li>`;
+                });
+                html += '</ul>';
+            }
+            
+            resultsDiv.innerHTML = html;
+        } catch (error) {
+            resultsDiv.innerHTML = `<div class="alert alert-danger">Error: ${error.message}</div>`;
+        }
+    }
+</script>

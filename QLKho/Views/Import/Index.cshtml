@@ -1,0 +1,72 @@
+@model List<QLKho.Models.Import>
+
+<div class="container mt-4">
+    <h2><i class="bi bi-box-arrow-in-down"></i> Quản lý phiếu nhập hàng</h2>
+
+    <p>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Thêm phiếu nhập
+        </a>
+    </p>
+
+    <div class="card">
+        <div class="card-body">
+            <table class="table table-bordered table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Mã phiếu</th>
+                        <th>Nhà cung cấp</th>
+                        <th>Ngày nhập</th>
+                        <th>Tổng tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Ghi chú</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Count > 0)
+                    {
+                        @foreach (var import in Model)
+                        {
+                            <tr>
+                                <td>@import.importId</td>
+                                <td>@import.supplierId</td>
+                                <td>@import.importDate.ToString("dd/MM/yyyy HH:mm")</td>
+                                <td>@import.totalAmount.ToString("N0") VNĐ</td>
+                                <td>
+                                    @if (import.status == "completed")
+                                    {
+                                        <span class="badge bg-success">Hoàn thành</span>
+                                    }
+                                    else if (import.status == "pending")
+                                    {
+                                        <span class="badge bg-warning">Chờ xác nhận</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Đã hủy</span>
+                                    }
+                                </td>
+                                <td>@import.note</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@import.id" class="btn btn-sm btn-warning">
+                                        <i class="bi bi-pencil"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@import.id" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash"></i> Xóa
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center">Chưa có phiếu nhập hàng nào</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Báo cáo doanh thu";
+}
+
+<div class="container mt-4">
+    <h2>Báo cáo doanh thu</h2>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Từ ngày</label>
+                    <input type="date" name="startDate" class="form-control" value="@ViewBag.StartDate" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Đến ngày</label>
+                    <input type="date" name="endDate" class="form-control" value="@ViewBag.EndDate" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="submit" class="btn btn-primary d-block">
+                        <i class="bi bi-search"></i> Xem báo cáo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card bg-success text-white mb-3">
+                <div class="card-body">
+                    <h5>Tổng doanh thu</h5>
+                    <h2>@ViewBag.TotalRevenue.ToString("N0") VNĐ</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Doanh thu theo ngày</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Số đơn hàng</th>
+                            <th>Doanh thu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.DailyRevenue != null)
+                        {
+                            foreach (var item in ViewBag.DailyRevenue)
+                            {
+                                <tr>
+                                    <td>@item.date</td>
+                                    <td>@item.orderCount</td>
+                                    <td><strong>@item.revenue.ToString("N0") VNĐ</strong></td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
